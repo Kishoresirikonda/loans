@@ -2,3 +2,23 @@ spring:
   application:
     name: loans
 
+  datasource:
+    url: "jdbc:h2:mem:9ed3bf68-59f7-432e-a4b6-42ef4d59cb23"
+    driveClassName: "org.h2.driver"
+    username: sa
+    password: ''
+
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    database-platform: "org.hibernate.dialect.H2Dialect"
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+
+
+server:
+  port: 8090
+
