@@ -10,9 +10,9 @@ public class LoansDto {
 
     private String loanType;
 
-    private Long totalLoan;
+    private int totalLoan;
 
-    private Long amountPaid;
+    private int amountPaid;
 
-    private Long outstandingAmount;
+    private int outstandingAmount;
 }

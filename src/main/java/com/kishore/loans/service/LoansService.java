@@ -1,7 +1,8 @@
 package com.kishore.loans.service;
 
 import com.kishore.loans.dto.LoansDto;
+import com.kishore.loans.entity.Loans;
 
 public interface LoansService {
-    void createLoan(LoansDto loansDto);
+    void createLoan(String mobileNumber);
 }
