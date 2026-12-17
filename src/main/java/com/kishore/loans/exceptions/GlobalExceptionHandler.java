@@ -14,6 +14,18 @@ import java.time.LocalDateTime;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponseDto> globalExceptionHandler(Exception e,WebRequest webRequest){
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponseDto(
+                        webRequest.getDescription(false),
+                        HttpStatus.INTERNAL_SERVER_ERROR.toString(),
+                        e.getMessage(),
+                        LocalDateTime.now()
+                ));
+    }
+
     @ExceptionHandler(LoanAlreadyExistsException.class)
     public ResponseEntity<ErrorResponseDto> loanAlreadyExistsExceptionHandler(LoanAlreadyExistsException loanAlreadyExistsException, WebRequest webRequest){
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
