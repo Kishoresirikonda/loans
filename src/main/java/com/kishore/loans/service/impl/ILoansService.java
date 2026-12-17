@@ -49,8 +49,6 @@ public class ILoansService implements LoansService {
         loans.setTotalLoan(loansDto.getTotalLoan());
         loans.setAmountPaid(loansDto.getAmountPaid());
         loans.setOutstandingAmount(loansDto.getOutstandingAmount());
-        loans.setUpdatedAt(LocalDateTime.now());
-        loans.setUpdatedBy("LOANS_MS");
         loansRepository.save(loans);
         return true;
     }
@@ -76,8 +74,6 @@ public class ILoansService implements LoansService {
         newLoan.setTotalLoan(LoansConstants.NEW_LOAN_LIMIT);
         newLoan.setAmountPaid(0);
         newLoan.setOutstandingAmount(LoansConstants.NEW_LOAN_LIMIT);
-        newLoan.setCreatedAt(LocalDateTime.now());
-        newLoan.setCreatedBy("LOANS_MS");
         return newLoan;
     }
 }
