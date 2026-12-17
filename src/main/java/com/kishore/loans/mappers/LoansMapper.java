@@ -19,8 +19,8 @@ public class LoansMapper {
         loansDto.setLoanNumber(loans.getLoanNumber());
         loansDto.setLoanType(loans.getLoanType());
         loansDto.setMobileNumber(loans.getMobileNumber());
-        loansDto.setTotalLoan(loansDto.getTotalLoan());
-        loansDto.setAmountPaid(loansDto.getAmountPaid());
+        loansDto.setTotalLoan(loans.getTotalLoan());
+        loansDto.setAmountPaid(loans.getAmountPaid());
         loansDto.setOutstandingAmount(loans.getOutstandingAmount());
 
         return loansDto;

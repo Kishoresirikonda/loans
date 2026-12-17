@@ -5,4 +5,10 @@ import com.kishore.loans.entity.Loans;
 
 public interface LoansService {
     void createLoan(String mobileNumber);
+
+    LoansDto findLoan(String mobileNumber);
+
+    boolean updateLoan(LoansDto loansDto);
+
+    boolean deleteAccount(String mobileNumber);
 }

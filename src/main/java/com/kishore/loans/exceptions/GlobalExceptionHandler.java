@@ -24,4 +24,15 @@ public class GlobalExceptionHandler {
                         LocalDateTime.now()
                 ));
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> resourceNotFoundExceptionHandler(ResourceNotFoundException resourceNotFoundException,WebRequest webRequest){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponseDto(
+                        webRequest.getDescription(false),
+                        HttpStatus.NOT_FOUND.toString(),
+                        resourceNotFoundException.getMessage(),
+                        LocalDateTime.now()
+                ));
+    }
 }

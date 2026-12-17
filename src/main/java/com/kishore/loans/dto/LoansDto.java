@@ -1,8 +1,10 @@
 package com.kishore.loans.dto;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.Data;
 
 @Data
+@JsonPropertyOrder({ "mobileNumber", "loanNumber", "loanType", "totalLoan", "amountPaid", "outstandingAmount" })
 public class LoansDto {
     private String mobileNumber;
 
